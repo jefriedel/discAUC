@@ -12,3 +12,4 @@
 ^Icon\r$
 ^[.]?air[.]toml$
 ^\.vscode$
+.git-blame-ignore-revs
