@@ -2,19 +2,13 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.Rmd$
-^desktop\.ini$
 ^AUC_prep_checks\.R$
-^ECig input\.csv$
-desktop.ini
-[.].csv
-^\.data/ECig input\.csv$
-^\.csv$
-cran-comments.md
-^\.travis\.yml$
-News.md
+^cran-comments.md
+^News.md
 ^CRAN-RELEASE$
-Icon
 ^CRAN-SUBMISSION$
 ^\.github$
 ^revdep$
 ^Icon\r$
+^[.]?air[.]toml$
+^\.vscode$

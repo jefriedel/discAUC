@@ -1,14 +1,7 @@
 # User added
-**/desktop.ini
-discAUC.Rproj
-.Rprofile
-**/Icon[
-]
-**/*Icon*
-.DS_Store
 CRAN-SUBMISSION
 CRAN-RELEASE
-.travis.yml
+.Rprofile
 # History files
 .Rhistory
 .Rapp.history
@@ -43,8 +36,4 @@ docs/
 po/*~
 inst/doc
 AUC_prep_checks.R
-.RData (1)
-.Rhistory (1)
-discAUC (1).Rproj
-.Rproj.user
 .quarto
