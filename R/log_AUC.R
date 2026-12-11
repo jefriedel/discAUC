@@ -48,41 +48,47 @@
 #'   type = "adjust",
 #'   correction = 1
 #' )
-prep_log_AUC <- function(dat,
-                         x_axis,
-                         log_base = 2,
-                         type = "shift",
-                         correction = 1,
-                         ihs_theta = 1,
-                         dec_offset = TRUE) {
-  {    if (!tibble::is_tibble(dat)) {
-    stop("dat must be a tibble")
-  }
-    
+prep_log_AUC <- function(
+  dat,
+  x_axis,
+  log_base = 2,
+  type = "shift",
+  correction = 1,
+  ihs_theta = 1,
+  dec_offset = TRUE
+) {
+  {
+    if (!tibble::is_tibble(dat)) {
+      stop("dat must be a tibble")
+    }
+
     if (!base::is.character(x_axis)) {
       base::stop("x_axis must be a string indicating the x-axis variable")
     }
-    
+
     if (!base::is.numeric(log_base) | (log_base <= 0)) {
       base::stop("log_base must be a number greater than 0")
     }
-    
-    if (!(type %in% (c("corr", "adjust","shift", "IHS")))) {
-      base::stop("type must be a string of either \"corr\", \"shift\", \"adjust\", or \"IHS\".")
+
+    if (!(type %in% (c("corr", "adjust", "shift", "IHS")))) {
+      base::stop(
+        "type must be a string of either \"corr\", \"shift\", \"adjust\", or \"IHS\"."
+      )
     }
-    
+
     if (!base::is.numeric(correction) | (correction <= 0)) {
       base::stop("correction must be a number greater than 0")
     }
-    
+
     if (!base::is.logical(dec_offset)) {
       base::stop("dec_offset must be either TRUE or FALSE")
-    }  } # Checks
-  
+    }
+  } # Checks
+
   x_vals <- dat %>%
     dplyr::pull({{ x_axis }}) %>%
     base::unique()
-  
+
   # For ease separated out of single tidy function
   log_vals <-
     dplyr::tibble(orig = x_vals) %>%
@@ -91,30 +97,30 @@ prep_log_AUC <- function(dat,
       log_val = base::log(.data[["orig"]], log_base),
       log_diff = .data[["log_val"]] - dplyr::lag(.data[["log_val"]])
     )
-  
+
   # It is possible that other forms will be implemented in the future,
   # so keeping the type variable and just setting it
-  
+
   if (type == "adjust" | type == "shift") {
-    
     # Find mean differences between x_axis
     mean_diff <-
       log_vals %>%
-      dplyr::filter(!base::is.na(.data[["log_diff"]]) &
-                      !base::is.infinite(.data[["log_diff"]])
+      dplyr::filter(
+        !base::is.na(.data[["log_diff"]]) &
+          !base::is.infinite(.data[["log_diff"]])
       ) %>%
       dplyr::pull(.data[["log_diff"]]) %>%
       base::mean()
   } else if (type == "corr") {
     mean_diff <- 1
   }
-  
+
   inc_zero <- base::min(x_vals) == 0
-  
+
   if (!inc_zero) {
     mean_diff <- 0
   }
-  
+
   # The offset exists to eliminate negative x_axis values for clean log values
   if (dec_offset) {
     log_offset <-
@@ -122,7 +128,7 @@ prep_log_AUC <- function(dat,
       dplyr::filter(!base::is.infinite(.data[["log_val"]])) %>%
       dplyr::pull(.data[["log_val"]]) %>%
       base::min()
-    
+
     if (log_offset < 0) {
       log_offset <- base::abs(log_offset)
     } else {
@@ -131,51 +137,55 @@ prep_log_AUC <- function(dat,
   } else {
     log_offset <- 0
   }
-  
+
   if (type == "adjust" | type == "shift") {
     log_vals <-
       log_vals %>%
-      dplyr::mutate(log_val_adj = .data[["log_val"]] +
-                      log_offset + mean_diff)
+      dplyr::mutate(
+        log_val_adj = .data[["log_val"]] +
+          log_offset +
+          mean_diff
+      )
   } else if (type == "corr") {
     log_vals <-
       log_vals %>%
-      dplyr::mutate(log_val_adj = base::log(.data[["orig"]] + correction,
-                                            base = log_base
-      ))
+      dplyr::mutate(
+        log_val_adj = base::log(.data[["orig"]] + correction, base = log_base)
+      )
   } else if (type == "IHS") {
     log_vals <-
       log_vals %>%
       dplyr::mutate(
-        log_val_adj = log(ihs_theta * .data[["orig"]] +
-                            sqrt((ihs_theta ^ 2) * (.data[["orig"]] ^ 2) + 1)),
+        log_val_adj = log(
+          ihs_theta *
+            .data[["orig"]] +
+            sqrt((ihs_theta^2) * (.data[["orig"]]^2) + 1)
+        ),
         #v1.0.0_ihs = base::asinh(.data[["orig"]]) #Was IHS from version 1.0.0
         #If theta is set to 1, as is the default in the function then the new
         #IHS values in the update will equal the old
       )
   }
-  
+
   if (inc_zero) {
     log_vals[1, "log_val_adj"] <- 0
   }
-  
+
   new_col <- glue::glue("log_{x_axis}")
-  
+
   log_vals <-
     log_vals %>%
     dplyr::select(
       dplyr::all_of(
-        base::c("orig","log_val_adj"))) %>%
+        base::c("orig", "log_val_adj")
+      )
+    ) %>%
     dplyr::rename(
       {{ x_axis }} := "orig",
       {{ new_col }} := "log_val_adj"
     )
-  
-  dat <- dplyr::left_join(dat,
-                          log_vals,
-                          by = x_axis
-  )
-  
+
+  dat <- dplyr::left_join(dat, log_vals, by = x_axis)
+
   base::return(dat)
 }
-

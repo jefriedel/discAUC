@@ -1,4 +1,3 @@
-
 test_that("odds against calculations", {
   test_dat <- tibble(
     delay = rep(c(1 / 7, 1, 2, 4, 26, 52), 2),

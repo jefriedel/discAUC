@@ -63,59 +63,60 @@
 #'   groupings = c("sub", "outcome"),
 #'   prob_disc = TRUE
 #' )
-prep_AUC <- function(dat,
-                     indiff = NULL,
-                     x_axis,
-                     groupings = NULL,
-                     prob_disc = FALSE) {
-  
-  {  if (!tibble::is_tibble(dat)) {
-    base::stop("dat must be a tibble")
-  }
+prep_AUC <- function(
+  dat,
+  indiff = NULL,
+  x_axis,
+  groupings = NULL,
+  prob_disc = FALSE
+) {
+  {
+    if (!tibble::is_tibble(dat)) {
+      base::stop("dat must be a tibble")
+    }
 
-  if (!base::is.character(indiff) & !base::is.null(indiff)) {
-    base::stop("indiff Column must be a symbol or NULL")
-  }
+    if (!base::is.character(indiff) & !base::is.null(indiff)) {
+      base::stop("indiff Column must be a symbol or NULL")
+    }
 
-  if (!base::is.character(x_axis)) {
-    base::stop("x_axis must be a string indicating the x-axis variable")
-  }
+    if (!base::is.character(x_axis)) {
+      base::stop("x_axis must be a string indicating the x-axis variable")
+    }
 
-  if (!base::is.logical(prob_disc)) {
-    base::stop("prob_disc must be a boolean, either TRUE or FALSE")
-  }
+    if (!base::is.logical(prob_disc)) {
+      base::stop("prob_disc must be a boolean, either TRUE or FALSE")
+    }
 
-  if (!base::all(base::is.character(groupings)) & !base::is.null(groupings)) {
-    base::stop("groupings must be a character or vector of characters for column names")
-  }} # Checks
+    if (!base::all(base::is.character(groupings)) & !base::is.null(groupings)) {
+      base::stop(
+        "groupings must be a character or vector of characters for column names"
+      )
+    }
+  } # Checks
 
   orig_group <- TRUE
-  
+
   #Clear no visibile binding note
   fake_grouping <- NULL
-  
+
   #Handling no grouping factor
-  if(is.null(groupings)){
-    
+  if (is.null(groupings)) {
     dat <- dat %>%
       dplyr::mutate(fake_grouping = 1)
-    
-    orig_group = FALSE
-    
-    groupings = "fake_grouping"
-    
+
+    orig_group <- FALSE
+
+    groupings <- "fake_grouping"
   }
-  
+
   x_col <- x_axis
   new_col <- base::paste0(x_axis, "_against")
-
 
   if (base::is.null(groupings)) {
     # dat <- dat %>%
     #   arrange(NULL) %>%
     #   group_by(NULL)
   } else {
-
     # grps = vars(one_of(groupings))
 
     dat <- dat %>%
@@ -124,19 +125,15 @@ prep_AUC <- function(dat,
   }
 
   dat <- dat %>%
-    dplyr::arrange(.data[[x_col]],
-      .by_group = TRUE
-    )
+    dplyr::arrange(.data[[x_col]], .by_group = TRUE)
 
   #delete fake grouping if it exists
-  if(!orig_group){
-    
-    dat<- 
+  if (!orig_group) {
+    dat <-
       dat %>%
       ungroup() %>%
       dplyr::select(-fake_grouping)
-    
   }
-  
+
   base::return(dat)
 }

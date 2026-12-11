@@ -28,7 +28,7 @@
 #' Probability discounting data
 #'
 #' Probability discounting data with repeated measures for subjects across
-#' unlikely outcomes. 
+#' unlikely outcomes.
 #'
 #' Note: The PD data shares the same indifference points used in the DD data.
 #' The PD data were created by using the DD data and using

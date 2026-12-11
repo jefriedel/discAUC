@@ -27,7 +27,6 @@ test_that("Shift and ajust works", {
     indiff = c(100, 95, 75, 50, 20, 5, 1)
   )
 
-
   base <- 10
 
   log_delays <- prep_log_AUC(
@@ -48,9 +47,12 @@ test_that("Shift and ajust works", {
     diff() %>%
     mean()
 
-  expect_equal(log_delays[2], log(1 / 7, base = base) +
-    adjustment_correction +
-    abs(log(1 / 7, base = base)))
+  expect_equal(
+    log_delays[2],
+    log(1 / 7, base = base) +
+      adjustment_correction +
+      abs(log(1 / 7, base = base))
+  )
 })
 
 test_that("Adjust and Shift are the same", {
@@ -58,10 +60,9 @@ test_that("Adjust and Shift are the same", {
     delay = c(0, 1 / 7, 1, 2, 4, 26, 52),
     indiff = c(100, 95, 75, 50, 20, 5, 1)
   )
-  
-  
+
   base <- 10
-  
+
   adjust_delays <- prep_log_AUC(
     dat = test_dat,
     x_axis = "delay",
@@ -70,7 +71,7 @@ test_that("Adjust and Shift are the same", {
     type = "adjust"
   ) %>%
     pull(log_delay)
-  
+
   shift_delays <- prep_log_AUC(
     dat = test_dat,
     x_axis = "delay",
@@ -79,9 +80,8 @@ test_that("Adjust and Shift are the same", {
     type = "shift"
   ) %>%
     pull(log_delay)
-  
+
   expect_equal(adjust_delays, shift_delays)
-  
 })
 
 test_that("IHS with no theta works", {
@@ -114,9 +114,9 @@ test_that("IHS with theta equals 1 works", {
     delay = c(0, 1 / 7, 1, 2, 4, 26, 52),
     indiff = c(100, 95, 75, 50, 20, 5, 1)
   )
-  
+
   base <- 10
-  
+
   log_delays <- prep_log_AUC(
     dat = test_dat,
     x_axis = "delay",
@@ -126,9 +126,9 @@ test_that("IHS with theta equals 1 works", {
     ihs_theta = 1
   ) %>%
     pull(log_delay)
-  
+
   expect_equal(log_delays[1], 0)
-  
+
   expect_equal(
     log_delays[2],
     asinh(1 / 7)
@@ -140,9 +140,9 @@ test_that("IHS with theta equals 2 works", {
     delay = c(0, 1 / 7, 1, 2, 4, 26, 52),
     indiff = c(100, 95, 75, 50, 20, 5, 1)
   )
-  
+
   base <- 10
-  
+
   log_delays <- prep_log_AUC(
     dat = test_dat,
     x_axis = "delay",
@@ -152,11 +152,11 @@ test_that("IHS with theta equals 2 works", {
     ihs_theta = 2
   ) %>%
     pull(log_delay)
-  
+
   expect_equal(log_delays[1], 0)
-  
+
   expect_equal(
     log_delays[2],
-    log(2 * 1/7 + sqrt(2^2 * (1/7) ^ 2 + 1))
+    log(2 * 1 / 7 + sqrt(2^2 * (1 / 7)^2 + 1))
   )
 })

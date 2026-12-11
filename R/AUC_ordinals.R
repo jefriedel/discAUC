@@ -36,9 +36,7 @@
 #' )
 #'
 #' prep_ordinal_all(PD, "prob", prob_disc = TRUE)
-prep_ordinal_all <- function(dat,
-                             x_axis,
-                             prob_disc = FALSE) {
+prep_ordinal_all <- function(dat, x_axis, prob_disc = FALSE) {
   {
     if (!tibble::is_tibble(dat)) {
       stop("dat must be a tibble")
@@ -57,8 +55,6 @@ prep_ordinal_all <- function(dat,
     # }
   } # Checks
 
-
-  
   # For probability discounting, create ordinal on descending probabilities
 
   # Changed from symbols to strings through rlang
@@ -72,12 +68,13 @@ prep_ordinal_all <- function(dat,
   #   grps = as.symbol(...)
   # }
 
-  ord_tibble <- dplyr::tibble({{ x_col }} := dat %>%
-    dplyr::pull(.data[[x_col]]) %>%
-    base::unique())
+  ord_tibble <- dplyr::tibble(
+    {{ x_col }} := dat %>%
+      dplyr::pull(.data[[x_col]]) %>%
+      base::unique()
+  )
 
   if (prob_disc) {
-
     # order by probability descending (which will be increasing odds against)
     ord_tibble <- ord_tibble %>%
       dplyr::arrange(dplyr::desc(.data[[x_col]]))
@@ -86,8 +83,11 @@ prep_ordinal_all <- function(dat,
       dplyr::arrange(.data[[x_col]])
   }
 
-  if (((base::min(ord_tibble) == 0) & !prob_disc) | # Min = 0 and delay, social, etc
-    ((base::max(ord_tibble) == 1) & prob_disc)) { # Max = 100% and prob discounting
+  if (
+    ((base::min(ord_tibble) == 0) & !prob_disc) | # Min = 0 and delay, social, etc
+      ((base::max(ord_tibble) == 1) & prob_disc)
+  ) {
+    # Max = 100% and prob discounting
     ord_tibble <- ord_tibble %>%
       dplyr::mutate({{ new_col }} := dplyr::row_number() - 1)
   } else {
@@ -96,8 +96,7 @@ prep_ordinal_all <- function(dat,
   }
 
   dat <- dat %>%
-    dplyr::left_join(ord_tibble,
-                     by = {{x_axis}})
+    dplyr::left_join(ord_tibble, by = {{ x_axis }})
 
   base::return(dat)
 }
@@ -151,45 +150,42 @@ prep_ordinal_all <- function(dat,
 #' PD
 #'
 #' prep_ordinal(PD, "prob", prob_disc = TRUE, "sub")
-prep_ordinal <- function(dat,
-                         x_axis,
-                         groupings = NULL,
-                         prob_disc = FALSE) {
-  
-  {    if (!tibble::is_tibble(dat)) {
-    base::stop("dat must be a tibble")
-  }
+prep_ordinal <- function(dat, x_axis, groupings = NULL, prob_disc = FALSE) {
+  {
+    if (!tibble::is_tibble(dat)) {
+      base::stop("dat must be a tibble")
+    }
 
+    if (!base::is.character(x_axis)) {
+      base::stop("x_axis must be a string indicating the x-axis variable")
+    }
 
-  if (!base::is.character(x_axis)) {
-    base::stop("x_axis must be a string indicating the x-axis variable")
-  }
+    if (!base::is.logical(prob_disc)) {
+      base::stop("prob_disc must be a boolean, either TRUE or FALSE")
+    }
 
-  if (!base::is.logical(prob_disc)) {
-    base::stop("prob_disc must be a boolean, either TRUE or FALSE")
-  }
+    if (!base::all(base::is.character(groupings)) & !base::is.null(groupings)) {
+      base::stop(
+        "groupings must be a character or vector of characters for column names"
+      )
+    }
+  } # Checks
 
-  if (!base::all(base::is.character(groupings)) & !base::is.null(groupings)) {
-    base::stop("groupings must be a character or vector of characters for column names")
-  }  } # Checks
+  orig_group <- TRUE
 
-  orig_group = TRUE
-  
   #Clear no visibile binding note
   fake_grouping <- NULL
-  
+
   #Handling no grouping factor
-  if(is.null(groupings)){
-    
+  if (is.null(groupings)) {
     dat <- dat %>%
       dplyr::mutate(fake_grouping = 1)
-    
-    orig_group = FALSE
-    
-    groupings = "fake_grouping"
-    
+
+    orig_group <- FALSE
+
+    groupings <- "fake_grouping"
   }
-  
+
   # Kept x_col because of older version
   x_col <- x_axis
   new_col <- base::paste0(x_axis, "_ord")
@@ -198,14 +194,11 @@ prep_ordinal <- function(dat,
   dat <- dat %>%
     dplyr::mutate(orig_row = dplyr::row_number())
 
-
-
   if (base::is.null(groupings)) {
     # dat <- dat %>%
     #   arrange(NULL) %>%
     #   group_by(NULL)
   } else {
-
     # grps = vars(one_of(groupings))
 
     dat <- dat %>%
@@ -221,17 +214,17 @@ prep_ordinal <- function(dat,
       dplyr::arrange(.data[[x_col]], .by_group = TRUE)
   }
 
-   dat <-
+  dat <-
     dat %>%
     # temp_bol checks for experimental 0 and adjust ordinal
     dplyr::mutate(
       temp_bol = (base::max(.data[[x_col]]) == 1 & prob_disc) |
         (base::min(.data[[x_col]]) == 0 & !prob_disc),
-      {{ new_col }} :=
-        base::ifelse(.data$temp_bol,
-          dplyr::row_number() - 1,
-          dplyr::row_number()
-        )
+      {{ new_col }} := base::ifelse(
+        .data$temp_bol,
+        dplyr::row_number() - 1,
+        dplyr::row_number()
+      )
     ) %>%
     dplyr::arrange("orig_row") %>%
     dplyr::select(-"orig_row", -"temp_bol")
@@ -252,15 +245,13 @@ prep_ordinal <- function(dat,
 
   # arrange(orig_row) %>%
   # select(-orig_row)
-  
+
   #delete fake grouping if it exists
-  if(!orig_group){
-    
-    dat<- 
+  if (!orig_group) {
+    dat <-
       dat %>%
       ungroup() %>%
       dplyr::select(-fake_grouping)
-    
   }
 
   base::return(dat)

@@ -9,29 +9,32 @@ test_that("Flagging original vs imputed values", {
   )
 
   expect_equivalent(
-    AUC_zeros(test_dat,
+    AUC_zeros(
+      test_dat,
       indiff = "indiff",
       x_axis = "delay",
       amount = 100,
       groupings = "sub",
       prob_disc = FALSE
-    ) %>% pull(orig),
+    ) %>%
+      pull(orig),
     rep(c(FALSE, rep(TRUE, 6)), 2)
   )
-
 
   # Data that has zeros in it
   test_dat[1, 1] <- 0
 
   # TEST CURRENTLY FAILS BECAUSE FUNCTION NOT WORKING CORRECTLY
   expect_equivalent(
-    AUC_zeros(test_dat,
+    AUC_zeros(
+      test_dat,
       indiff = "indiff",
       x_axis = "delay",
       amount = 100,
       groupings = "sub",
       prob_disc = FALSE
-    ) %>% pull(orig),
+    ) %>%
+      pull(orig),
     c(rep(TRUE, 6), FALSE, rep(TRUE, 6))
   )
 })
@@ -46,41 +49,46 @@ test_that("Outputs imputed zeros correctly", {
   )
 
   expect_equivalent(
-    AUC_zeros(test_dat,
+    AUC_zeros(
+      test_dat,
       indiff = "indiff",
       x_axis = "delay",
       amount = 100,
       groupings = "sub",
       prob_disc = FALSE
-    ) %>% pull(delay),
+    ) %>%
+      pull(delay),
     rep(c(0, delays), 2)
   )
-
 
   # Data that has zeros in it
   test_dat[1, 1] <- 0
 
   # Correctly handle data with some zeros
   expect_equivalent(
-    AUC_zeros(test_dat,
+    AUC_zeros(
+      test_dat,
       indiff = "indiff",
       x_axis = "delay",
       amount = 100,
       groupings = "sub",
       prob_disc = FALSE
-    ) %>% pull(delay),
+    ) %>%
+      pull(delay),
     c(0, delays[2:NROW(delays)], 0, delays)
   )
 
   # Correctly handle data with some zeros
   expect_equivalent(
-    AUC_zeros(test_dat %>% filter(sub == 1),
+    AUC_zeros(
+      test_dat %>% filter(sub == 1),
       indiff = "indiff",
       x_axis = "delay",
       amount = 100,
       groupings = "sub",
       prob_disc = FALSE
-    ) %>% pull(delay),
+    ) %>%
+      pull(delay),
     c(0, delays[2:NROW(delays)])
   )
 })
