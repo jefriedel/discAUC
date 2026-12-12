@@ -92,7 +92,7 @@ prep_log_AUC <- function(
   # For ease separated out of single tidy function
   log_vals <-
     dplyr::tibble(orig = x_vals) %>%
-    dplyr::arrange("orig") %>%
+    dplyr::arrange(.data[["orig"]]) %>%
     dplyr::mutate(
       log_val = base::log(.data[["orig"]], log_base),
       log_diff = .data[["log_val"]] - dplyr::lag(.data[["log_val"]])

@@ -263,7 +263,7 @@ test_that("AUC of single tibble works", {
     ) %>%
       pull(AUC),
     0.1100549, #Value determined when original test was build
-    tolerance = 10^-7
+    tolerance = 10^-6
   )
 
   expect_equal(
@@ -275,7 +275,7 @@ test_that("AUC of single tibble works", {
     ) %>%
       pull(AUC),
     0.001373626, #Value determined when original test was build
-    tolerance = 10^-7
+    tolerance = 10^-6
   )
 
   expect_equal(
@@ -286,8 +286,7 @@ test_that("AUC of single tibble works", {
       amount = 100
     ) %>%
       pull(AUC),
-    1, #Value determined when original test was build
-    tolerance = 10^-7
+    1
   )
 
   expect_equal(

@@ -8,7 +8,7 @@ test_that("Ord by subject", {
     sub = c(rep(1, 6), rep(2, 6))
   )
 
-  expect_equivalent(
+  expect_equal(
     prep_ordinal(test_dat, "delay", "sub") %>%
       pull(delay_ord),
     rep(1:6, 2)
@@ -24,7 +24,7 @@ test_that("Ord by subject", {
       sub = c(rep(1, 6), rep(2, 6))
     )
 
-  expect_equivalent(
+  expect_equal(
     prep_ordinal(test_PD, "prob", "sub", prob_disc = TRUE) %>%
       pull(prob_ord),
     rep(1:6, 2)
@@ -41,7 +41,7 @@ test_that("Ord across all subjects", {
     sub = c(rep(1, 6), rep(2, 6))
   )
 
-  expect_equivalent(
+  expect_equal(
     prep_ordinal_all(test_dat, "delay") %>%
       pull(delay_ord),
     c(2:6, 8, 1, 3:7)
@@ -57,7 +57,7 @@ test_that("Ord across all subjects", {
       sub = c(rep(1, 6), rep(2, 6))
     )
 
-  expect_equivalent(
+  expect_equal(
     prep_ordinal_all(test_PD, "prob", prob_disc = TRUE) %>%
       pull(prob_ord),
     c(2:7, 1, 3:6, 8)

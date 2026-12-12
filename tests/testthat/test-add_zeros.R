@@ -8,7 +8,7 @@ test_that("Flagging original vs imputed values", {
     sub = c(rep(1, 6), rep(2, 6))
   )
 
-  expect_equivalent(
+  expect_equal(
     AUC_zeros(
       test_dat,
       indiff = "indiff",
@@ -25,7 +25,7 @@ test_that("Flagging original vs imputed values", {
   test_dat[1, 1] <- 0
 
   # TEST CURRENTLY FAILS BECAUSE FUNCTION NOT WORKING CORRECTLY
-  expect_equivalent(
+  expect_equal(
     AUC_zeros(
       test_dat,
       indiff = "indiff",
@@ -48,7 +48,7 @@ test_that("Outputs imputed zeros correctly", {
     sub = c(rep(1, 6), rep(2, 6))
   )
 
-  expect_equivalent(
+  expect_equal(
     AUC_zeros(
       test_dat,
       indiff = "indiff",
@@ -65,7 +65,7 @@ test_that("Outputs imputed zeros correctly", {
   test_dat[1, 1] <- 0
 
   # Correctly handle data with some zeros
-  expect_equivalent(
+  expect_equal(
     AUC_zeros(
       test_dat,
       indiff = "indiff",
@@ -79,7 +79,7 @@ test_that("Outputs imputed zeros correctly", {
   )
 
   # Correctly handle data with some zeros
-  expect_equivalent(
+  expect_equal(
     AUC_zeros(
       test_dat %>% filter(sub == 1),
       indiff = "indiff",

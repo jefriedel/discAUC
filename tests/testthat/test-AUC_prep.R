@@ -10,14 +10,16 @@ test_that("AUC prep arranges data", {
     dplyr::arrange(indiff)
 
   # Arrange data for delay
-  expect_equivalent(
-    prep_AUC(test_dat, "indiff", "delay", "sub", prob_disc = FALSE),
+  expect_equal(
+    prep_AUC(test_dat, "indiff", "delay", "sub", prob_disc = FALSE) |>
+      ungroup(),
     test_dat %>% dplyr::arrange(sub, delay)
   )
 
   # Arrange data for probability
-  expect_equivalent(
-    prep_AUC(test_dat, "indiff", "delay", "sub", prob_disc = TRUE),
+  expect_equal(
+    prep_AUC(test_dat, "indiff", "delay", "sub", prob_disc = TRUE) |>
+      ungroup(),
     test_dat %>% dplyr::arrange(sub, delay)
   )
 })

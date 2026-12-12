@@ -226,7 +226,7 @@ prep_ordinal <- function(dat, x_axis, groupings = NULL, prob_disc = FALSE) {
         dplyr::row_number()
       )
     ) %>%
-    dplyr::arrange("orig_row") %>%
+    dplyr::arrange(.data[["orig_row"]]) %>%
     dplyr::select(-"orig_row", -"temp_bol")
 
   # dat = semi_join(dat,

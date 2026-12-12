@@ -80,11 +80,13 @@ AUC <- function(
     if (!base::is.logical(imp_zero)) {
       base::stop("imp_zero must be a logical with the value of TRUE or FALSE")
     }
+    if (base::NROW(type) != 1) {
+      base::stop(
+        "type should only be one of\"linear\", \"ordinal\", or \"log\""
+      )
+    }
 
-    if (
-      !((type == "linear") | (type == "ordinal") | (type == "log")) &
-        (base::NROW(type) > 1)
-    ) {
+    if (!(type %in% c("linear", "log", "ordinal", "ord"))) {
       base::stop("type must be a string of \"linear\", \"ordinal\", or \"log\"")
     }
 
@@ -153,7 +155,7 @@ AUC <- function(
   # Calculate ordinal values
   # Uses ordinal_all because it is a bit safer
 
-  if (type == "ord") {
+  if (type == "ordinal" | type == "ord") {
     # NOTE that the flag for prob_disc was set to FALSE here because
     # the calculating of the odds_against was seperated out to a sepaate
     # function above. Therefore, if the ordinal value is taken it is

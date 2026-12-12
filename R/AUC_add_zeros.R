@@ -101,9 +101,11 @@ AUC_zeros <- function(
       orig_order = dplyr::row_number()
     )
 
-  # Find groups of data that already have 0 x_axis
+  anchor <- if (prob_disc) 1 else 0
+
+  # Find groups of data that don't need imputed 0
   zero_list <- dat %>%
-    dplyr::filter(.data[[x_axis]] == 0) %>%
+    dplyr::filter(.data[[x_axis]] == anchor) %>%
     dplyr::select(dplyr::all_of(groupings))
 
   # Remove data with 0 x_axis
@@ -114,7 +116,7 @@ AUC_zeros <- function(
     dplyr::slice_head(n = 1) %>% # Take the top row for each data groupings
     dplyr::select(dplyr::all_of((groupings))) %>% # select only the grouping values
     dplyr::mutate(
-      {{ x_axis }} := base::ifelse(prob_disc, 1, 0), # Set x_axis
+      {{ x_axis }} := anchor, # Set x_axis
       {{ indiff }} := amount, # Set indifference point to Amount
       orig = FALSE # Set flag that the data was imputed so that users
       # are not confused by the imputed data
