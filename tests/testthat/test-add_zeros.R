@@ -92,3 +92,25 @@ test_that("Outputs imputed zeros correctly", {
     c(0, delays[2:NROW(delays)])
   )
 })
+
+test_that("AUC_zeros does not add p = 1 when it already exists", {
+  with_anchor <- tibble(
+    prob = c(1, 0.9, 0.5, 0.1),
+    indiff = c(90, 80, 40, 10)
+  )
+
+  out <- AUC_zeros(
+    with_anchor,
+    indiff = "indiff",
+    x_axis = "prob",
+    amount = 100,
+    prob_disc = TRUE
+  )
+
+  expect_equal(nrow(out), nrow(with_anchor)) # no row added
+  expect_true(all(out$orig)) # nothing marked as imputed
+  expect_equal(
+    out |> filter(prob == 1) |> pull(indiff),
+    90 # the real value is kept
+  )
+})

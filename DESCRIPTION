@@ -27,7 +27,7 @@ Suggests:
     knitr,
     rmarkdown,
     spelling,
-    testthat
+    testthat (>= 3.0.0)
 Imports: dplyr, tibble, rlang, glue
 Depends: 
     R (>= 4.2)
@@ -35,3 +35,4 @@ VignetteBuilder: knitr
 URL: https://github.com/jefriedel/discAUC
 BugReports: https://github.com/jefriedel/discAUC/issues
 Language: en-US
+Config/testthat/edition: 3

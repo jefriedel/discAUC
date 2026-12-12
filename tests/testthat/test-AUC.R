@@ -346,3 +346,58 @@ test_that("AUC of single tibble works", {
     tolerance = 10^-7
   )
 })
+
+test_that("type = 'ordinal' computes ordinal AUC", {
+  test_dat <- dplyr::tibble(
+    delay = base::rep(base::c(1 / 7, 1, 2, 4, 26, 52), 3),
+    indiff = base::c(
+      base::rep(100, 6),
+      base::rep(0, 6),
+      c(95, 75, 50, 20, 5, 1)
+    ),
+    sub = base::c(
+      base::rep("Max", 6),
+      base::rep("Zero", 6),
+      base::rep("Reg", 6)
+    )
+  )
+
+  expect_equal(
+    AUC(
+      dat = test_dat %>% filter(sub == "Reg"),
+      indiff = "indiff",
+      x_axis = "delay",
+      amount = 100,
+      type = "ordinal"
+    ) |>
+      pull(AUC),
+    # Ordinal x = 0:6 scaled to [0, 1]; each trapezoid width = 1/6
+    (0.975 + 0.85 + 0.625 + 0.35 + 0.125 + 0.03) / 6
+  )
+})
+
+test_that("Type given is not on list.", {
+  test_dat <- dplyr::tibble(
+    delay = base::rep(base::c(1 / 7, 1, 2, 4, 26, 52), 3),
+    indiff = base::c(
+      base::rep(100, 6),
+      base::rep(0, 6),
+      c(95, 75, 50, 20, 5, 1)
+    ),
+    sub = base::c(
+      base::rep("Max", 6),
+      base::rep("Zero", 6),
+      base::rep("Reg", 6)
+    )
+  )
+
+  expect_error(
+    AUC(
+      dat = test_dat %>% filter(sub == "Reg"),
+      indiff = "indiff",
+      x_axis = "delay",
+      amount = 100,
+      type = "banana"
+    )
+  )
+})
