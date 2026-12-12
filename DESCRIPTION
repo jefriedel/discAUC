@@ -26,6 +26,7 @@ RoxygenNote: 7.3.3
 Suggests: 
     knitr,
     rmarkdown,
+    spelling,
     testthat
 Imports: dplyr, tibble, rlang, glue
 Depends: 
@@ -33,3 +34,4 @@ Depends:
 VignetteBuilder: knitr
 URL: https://github.com/jefriedel/discAUC
 BugReports: https://github.com/jefriedel/discAUC/issues
+Language: en-US

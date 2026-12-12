@@ -1,3 +1,8 @@
+# discAUC (development version)
+
+Several updates changing files to more modern approaches.
+  -Air toml, lintr,, change to github checks.
+
 # discAUC 1.1.0
 
 Included "shift" as synonym for "adjust" in AUClog. Rebuilt for current R version.

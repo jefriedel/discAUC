@@ -3,10 +3,19 @@
 
 # discAUC
 
-The goal of discAUC is to provide a solution to easily calculate AUC for
-delay discounting data. It includes logAUC and ordAUC as published in
-Borges et al.  (2016). It also includes a solution for 0 delays for
+[![R-hub](https://github.com/jefriedel/discAUC/actions/workflows/rhub.yaml/badge.svg)](https://github.com/jefriedel/discAUC/actions/workflows/rhub.yaml)
+
+The goal of **discAUC** is to provide a solution to easily calculate AUC
+for delay discounting data. It includes logAUC and ordAUC as published
+in Borges et al.  (2016). It also includes a solution for 0 delays for
 logAUC.
+
+Please cite this package using: Friedel, J. E., Treem, K. M. A., Frye,
+C. C. J., Salem, S. K., Westberry-Nix, M. B., & Devonshire, L. (2025).
+Clarifications for calculating area under the curve for discounting
+data: A primer and technical report. *Journal of the Experimental
+Analysis of Behavior*, *124*(1), e70041.
+<https://doi.org/10.1002/jeab.70041>
 
 ## Installation
 
@@ -44,3 +53,10 @@ AUC(dat = examp_DD,
 #> 10     -1  alcohol       1       
 #> # ℹ 50 more rows
 ```
+
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/jefriedel/discAUC/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jefriedel/discAUC/actions/workflows/R-CMD-check.yaml)
+[![Codecov test
+coverage](https://codecov.io/gh/jefriedel/discAUC/graph/badge.svg)](https://app.codecov.io/gh/jefriedel/discAUC)
+<!-- badges: end -->

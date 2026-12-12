@@ -46,4 +46,5 @@ AUC(dat = examp_DD,
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/jefriedel/discAUC/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jefriedel/discAUC/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/jefriedel/discAUC/graph/badge.svg)](https://app.codecov.io/gh/jefriedel/discAUC)
 <!-- badges: end -->
