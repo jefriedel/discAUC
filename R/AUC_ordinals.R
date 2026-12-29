@@ -194,8 +194,9 @@ prep_ordinal <- function(dat,
   x_col <- x_axis
   new_col <- base::paste0(x_axis, "_ord")
 
-  # Create original rows for preservation
+  # Number rows globally, even when the input is already grouped.
   dat <- dat %>%
+    dplyr::ungroup() %>%
     dplyr::mutate(orig_row = dplyr::row_number())
 
 
@@ -233,7 +234,7 @@ prep_ordinal <- function(dat,
           dplyr::row_number()
         )
     ) %>%
-    dplyr::arrange("orig_row") %>%
+    dplyr::arrange(.data$orig_row) %>%
     dplyr::select(-"orig_row", -"temp_bol")
 
   # dat = semi_join(dat,
