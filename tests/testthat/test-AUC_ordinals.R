@@ -31,6 +31,24 @@ test_that("Ord by subject", {
   )
 })
 
+test_that("prep_ordinal returns interleaved groups in input order", {
+  dat <- tibble(
+    id = letters[1:6],
+    sub = c(2, 1, 2, 1, 2, 1),
+    delay = c(7, 3, 0, 1, 2, 5)
+  )
+
+  for (input in list(dat, dplyr::group_by(dat, sub))) {
+    result <- prep_ordinal(input, "delay", "sub")
+    expect_identical(result$id, dat$id)
+    expect_equal(result$delay_ord, c(2, 2, 0, 1, 1, 3))
+  }
+
+  result <- prep_ordinal(dat, "delay")
+  expect_identical(result$id, dat$id)
+  expect_equal(result$delay_ord, c(5, 3, 0, 1, 2, 4))
+})
+
 test_that("Ord across all subjects", {
   test_dat <- tibble(
     delay = c(
